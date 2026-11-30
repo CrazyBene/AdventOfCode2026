@@ -1,0 +1,65 @@
+# Advent Of Code 2026
+
+![Kotlin](https://img.shields.io/badge/Kotlin-grey?logo=Kotlin)
+![Kotlin Toolchain](https://img.shields.io/badge/Kotlin%20Toolchain-grey?logo=data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8cGF0aCBkPSJNMzYgMzZINEwyNi4yMTE3IDRIMzUuOTc3OEwzNiAzNlpNMjYuMDY2NiAxOS42MDgzTDIxLjQ0MzkgMjYuMjY4MUgyNi4wNjY2VjE5LjYwODNaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMzc3Ml8xNTQpIj48L3BhdGg+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMzc3Ml8xNTQiIHgxPSIxMS44NzAzIiB5MT0iMTEuODc3OCIgeDI9IjM2LjI5MDMiIHkyPSIzNi4yODcxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMC4yMTIxNyIgc3RvcC1jb2xvcj0iIzNCRUE2MiI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNzUyNTQiIHN0b3AtY29sb3I9IiMwODdDRkEiPjwvc3RvcD4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgo8L3N2Zz4K)
+![Days completed](https://img.shields.io/badge/Days%20Completed-0-green)
+![Stars obtained](https://img.shields.io/badge/Stars%20Obtained-0-yellow)
+
+These are my solutions to the [Advent of Code][aoc] puzzles of 2026.
+
+This year, I am writing all solutions in **Kotlin** (again) while experimenting with JetBrains' new, lightweight project
+configuration tool, **[Kotlin Toolchain][kotlin-toolchain]**.
+
+## Daily Solution Index
+
+| Day |       Title        | Part 1 | Part 2 |                                                       Code                                                       |
+|:---:|:------------------:|:------:|:------:|:----------------------------------------------------------------------------------------------------------------:|
+| 00  | [AdventDay][day00] |   -    |   -    | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/adventofcode/AdventDay.kt) |
+
+## Running Solutions
+
+This repository uses **Kotlin Toolchain** for building and running. You can open the project directly inside **IntelliJ IDEA** (with the Kotlin Toolchain plugin enabled) or run the solutions from the terminal with the included wrapper (`./kotlin`, or `kotlin.bat` on Windows):
+
+```bash
+./kotlin run                    # run the latest day
+./kotlin run 3                  # run day 3 (also: 03, day3, day03)
+./kotlin run 3 part2            # run only part 2 of day 3
+./kotlin run 3 notest           # skip the test input
+./kotlin run 4 5 6              # run days 4, 5 and 6 and print a summary table
+./kotlin run all                # run all days and print a summary table
+./kotlin run benchmark          # benchmark the latest day (all benchmark: all days)
+./kotlin run help               # show all options
+```
+
+Each part first runs on the test input and is checked against the expected test solution. The puzzle input is only run when the test passes (or is skipped with `notest`).
+
+## Input Files
+
+The inputs are read from the `input` directory, the day number always has two digits:
+
+| File                         | Content                                                      |
+|------------------------------|--------------------------------------------------------------|
+| `Day04PuzzleInput.txt`       | Your personal puzzle input (not committed, see below)        |
+| `Day04TestInput.txt`         | The example from the puzzle description, used for both parts |
+| `Day04TestInputPart1.txt`    | Optional, used instead for part 1 when it exists             |
+| `Day04TestInputPart2.txt`    | Optional, used instead for part 2 when it exists             |
+
+A day can also override `testInput`, `testInputPart1`, `testInputPart2` or `puzzleInput` itself,
+e.g. to write a short example directly in the code.
+
+The puzzle inputs are excluded with `.gitignore`, as the creator of Advent of Code
+[asks not to share them][aoc-inputs].
+
+## Use of AI
+
+The template around the solutions (the `AdventDay` runner, command line handling and result output in
+`src/adventofcode`) was built with the help of AI, but not vibe coded. The puzzle solutions in `src/days`
+are written by me.
+
+[kotlin-toolchain]: https://kotlin-toolchain.org/latest/
+
+[aoc]: https://adventofcode.com
+
+[aoc-inputs]: https://adventofcode.com/about#faq_copying
+
+[day00]: https://adventofcode.com/2026/day/0
