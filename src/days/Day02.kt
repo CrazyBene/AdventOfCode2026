@@ -22,11 +22,28 @@ object Day02 : AdventDay() {
 
     override fun solvePart2(input: List<String>, isTestRun: Boolean): Int {
         val pathWithStart = "r${input.single()}".map { it }
-        val pathSortedForLongestDistance = pathWithStart.sortedBy {
-            WAYPOINTS_LONGEST_PATH_ORDER.getValue(it)
-        }
 
-        return calculateRobotDistance(pathSortedForLongestDistance)
+        // Naive approach of sorting the complete path.
+        //        val pathSortedForLongestDistance = pathWithStart.sortedBy {
+        //            WAYPOINTS_LONGEST_PATH_ORDER.getValue(it)
+        //        }
+        //
+        //        return calculateRobotDistance(pathSortedForLongestDistance)
+
+        // A faster method which does not sort the whole path, but rather counts the number of
+        // waypoint per color and only needs to sort a list of the length of different colors.
+        val waypointsWithCount =
+            pathWithStart
+                .groupingBy { it }
+                .eachCount()
+                .entries
+                .sortedBy { WAYPOINTS_LONGEST_PATH_ORDER.getValue(it.key) }
+        val distanceWhileSameColor =
+            waypointsWithCount.sumOf { it.value - 1 } * WAYPOINTS_PATTERN.length
+        val distanceBetweenDifferentColors =
+            calculateRobotDistance(waypointsWithCount.map { it.key })
+
+        return distanceBetweenDifferentColors + distanceWhileSameColor
     }
 
     private fun calculateRobotDistance(path: List<Char>) =
