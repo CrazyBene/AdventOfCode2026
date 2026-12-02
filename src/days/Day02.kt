@@ -1,10 +1,11 @@
 package days
 
 import adventofcode.AdventDay
+import adventofcode.TestCases
 
 object Day02 : AdventDay() {
-    override val expectedTestSolutionPart1 = listOf(16, 11, 30, 35)
-    override val expectedTestSolutionPart2 = listOf(32, 33, 55, 103)
+    override val expectedTestSolutionPart1 = TestCases(16, 11, 30, 35)
+    override val expectedTestSolutionPart2 = TestCases(32, 33, 55, 103)
 
     private const val WAYPOINTS_PATTERN = "roygbv"
     private val WAYPOINTS_ORDER = WAYPOINTS_PATTERN.withIndex().associate { it.value to it.index }
@@ -13,23 +14,19 @@ object Day02 : AdventDay() {
             it.value to it.index
         }
 
-    override fun solvePart1(input: List<String>, isTestRun: Boolean): List<Int> {
-        return input.map { line ->
-            val pathWithStart = "r$line".map { it }
+    override fun solvePart1(input: List<String>, isTestRun: Boolean): Int {
+        val pathWithStart = "r${input.single()}".map { it }
 
-            calculateRobotDistance(pathWithStart)
-        }
+        return calculateRobotDistance(pathWithStart)
     }
 
-    override fun solvePart2(input: List<String>, isTestRun: Boolean): List<Int> {
-        return input.map { line ->
-            val pathWithStart = "r$line".map { it }
-            val pathSortedForLongestDistance = pathWithStart.sortedBy {
-                WAYPOINTS_LONGEST_PATH_ORDER.getValue(it)
-            }
-
-            calculateRobotDistance(pathSortedForLongestDistance)
+    override fun solvePart2(input: List<String>, isTestRun: Boolean): Int {
+        val pathWithStart = "r${input.single()}".map { it }
+        val pathSortedForLongestDistance = pathWithStart.sortedBy {
+            WAYPOINTS_LONGEST_PATH_ORDER.getValue(it)
         }
+
+        return calculateRobotDistance(pathSortedForLongestDistance)
     }
 
     private fun calculateRobotDistance(path: List<Char>) =

@@ -51,6 +51,32 @@ e.g. to write a short example directly in the code.
 The puzzle inputs are excluded with `.gitignore`, as the creator of Advent of Code
 [asks not to share them][aoc-inputs].
 
+### Multiple Examples
+
+When the puzzle description gives several examples, each with its own answer, put them all in the
+test input file with a `--- example ---` line between them:
+
+```
+#..#
+.##.
+--- example ---
+....
+#..#
+....
+--- example ---
+####
+```
+
+Then use `TestCases` for the expected test solution:
+
+```kotlin
+override val expectedTestSolutionPart1 = TestCases(4, 2, 4)
+```
+
+The solver is called once per example and returns a single answer, so the same solver also works
+for the puzzle input. The test passes when all answers match, in order. A day can override
+`testCaseSeparator` to use a different separator line.
+
 ## Use of AI
 
 The template around the solutions (the `AdventDay` runner, command line handling and result output in

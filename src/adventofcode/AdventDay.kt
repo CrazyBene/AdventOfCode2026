@@ -4,6 +4,7 @@ import kotlin.time.Duration
 import kotlin.time.TimedValue
 import kotlin.time.measureTimedValue
 import utils.readFile
+import utils.splitBy
 
 const val YEAR = 2026
 val EVENT_DAYS = 1..12
@@ -76,6 +77,12 @@ enum class RunMode {
 
 object FreePart
 
+data class TestCases(val solutions: List<Any>) {
+    constructor(vararg solutions: Any) : this(solutions.toList())
+
+    override fun toString() = "TestCases${solutions}"
+}
+
 fun formatDayNumber(dayNumber: Int) = dayNumber.toString().padStart(2, '0')
 
 /**
@@ -91,6 +98,8 @@ abstract class AdventDay {
     val dayNumber =
         javaClass.simpleName.substringAfter("Day").toIntOrNull() ?: error("Day number missing")
     private val dayNumberString = formatDayNumber(dayNumber)
+
+    protected open val testCaseSeparator = "--- example ---"
 
     protected open val testInput: List<String>? by lazy {
         readFile("input/Day${dayNumberString}TestInput.txt")
@@ -221,7 +230,16 @@ abstract class AdventDay {
         }
 
         val (result, duration) =
-            measureTimedValue { runCatching { solver.invoke(testInput, true) } }
+            measureTimedValue {
+                runCatching {
+                    if (expectedTestSolution is TestCases) {
+                        val cases = testInput.splitBy { it == testCaseSeparator }
+                        TestCases(cases.map { solver.invoke(it, true) }.toList())
+                    } else {
+                        solver.invoke(testInput, true)
+                    }
+                }
+            }
         val value = result.getOrElse {
             return TestResult.Crashed(it, duration)
         }
