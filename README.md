@@ -2,8 +2,8 @@
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-grey?logo=Kotlin)
 ![Kotlin Toolchain](https://img.shields.io/badge/Kotlin%20Toolchain-grey?logo=data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8cGF0aCBkPSJNMzYgMzZINEwyNi4yMTE3IDRIMzUuOTc3OEwzNiAzNlpNMjYuMDY2NiAxOS42MDgzTDIxLjQ0MzkgMjYuMjY4MUgyNi4wNjY2VjE5LjYwODNaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMzc3Ml8xNTQpIj48L3BhdGg+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMzc3Ml8xNTQiIHgxPSIxMS44NzAzIiB5MT0iMTEuODc3OCIgeDI9IjM2LjI5MDMiIHkyPSIzNi4yODcxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMC4yMTIxNyIgc3RvcC1jb2xvcj0iIzNCRUE2MiI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNzUyNTQiIHN0b3AtY29sb3I9IiMwODdDRkEiPjwvc3RvcD4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgo8L3N2Zz4K)
-![Days completed](https://img.shields.io/badge/Days%20Completed-1-green)
-![Stars obtained](https://img.shields.io/badge/Stars%20Obtained-2-yellow)
+![Days completed](https://img.shields.io/badge/Days%20Completed-2-green)
+![Stars obtained](https://img.shields.io/badge/Stars%20Obtained-4-yellow)
 
 These are my solutions to the [Advent of Code][aoc] puzzles of 2026.
 
@@ -12,9 +12,10 @@ configuration tool, **[Kotlin Toolchain][kotlin-toolchain]**.
 
 ## Daily Solution Index
 
-| Day |        Title        | Part 1 | Part 2 |                                                 Code                                                 |
-|:---:|:-------------------:|:------:|:------:|:----------------------------------------------------------------------------------------------------:|
-| 01  | [Dusty Shed][day01] |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day01.kt) |
+| Day |             Title             | Part 1 | Part 2 |                                                 Code                                                 |
+|:---:|:-----------------------------:|:------:|:------:|:----------------------------------------------------------------------------------------------------:|
+| 01  |      [Dusty Shed][day01]      |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day01.kt) |
+| 02  | [Fulminating Farmland][day02] |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day02.kt) |
 
 ## Running Solutions
 
@@ -37,12 +38,12 @@ Each part first runs on the test input and is checked against the expected test 
 
 The inputs are read from the `input` directory, the day number always has two digits:
 
-| File                         | Content                                                      |
-|------------------------------|--------------------------------------------------------------|
-| `Day04PuzzleInput.txt`       | Your personal puzzle input (not committed, see below)        |
-| `Day04TestInput.txt`         | The example from the puzzle description, used for both parts |
-| `Day04TestInputPart1.txt`    | Optional, used instead for part 1 when it exists             |
-| `Day04TestInputPart2.txt`    | Optional, used instead for part 2 when it exists             |
+| File                      | Content                                                      |
+|---------------------------|--------------------------------------------------------------|
+| `Day04PuzzleInput.txt`    | Your personal puzzle input (not committed, see below)        |
+| `Day04TestInput.txt`      | The example from the puzzle description, used for both parts |
+| `Day04TestInputPart1.txt` | Optional, used instead for part 1 when it exists             |
+| `Day04TestInputPart2.txt` | Optional, used instead for part 2 when it exists             |
 
 A day can also override `testInput`, `testInputPart1`, `testInputPart2` or `puzzleInput` itself,
 e.g. to write a short example directly in the code.
@@ -63,3 +64,5 @@ are written by me.
 [aoc-inputs]: https://adventofcode.com/about#faq_copying
 
 [day01]: https://adventofcode.com/2026/day/1
+
+[day02]: https://adventofcode.com/2026/day/2
