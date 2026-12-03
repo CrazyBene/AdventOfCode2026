@@ -2,3 +2,7 @@ product: jvm/app
 
 dependencies:
   - $kotlin.reflect
+
+settings: 
+  kotlin: 
+    version: 2.5.0
