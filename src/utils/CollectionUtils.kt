@@ -18,3 +18,13 @@ fun <T> List<T>.splitBy(predicate: (T) -> Boolean): Sequence<List<T>> = sequence
     }
     yield(subList(last, size))
 }
+
+/**
+ * Splits this char sequence into [size] buckets by collecting every [size]-th character starting at
+ * each offset from `0` to `size - 1` (effectively the transpose of [chunked]).
+ */
+fun CharSequence.bucketed(size: Int): Sequence<List<Char>> {
+    return (0..<size).asSequence().map { offset ->
+        this.slice(offset until this.length step size).toList()
+    }
+}

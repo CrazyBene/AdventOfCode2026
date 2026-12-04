@@ -1,6 +1,7 @@
 package days
 
 import adventofcode.AdventDay
+import utils.bucketed
 
 object Day04 : AdventDay() {
     override val expectedTestSolutionPart1 = 16
@@ -23,12 +24,10 @@ object Day04 : AdventDay() {
     }
 
     private fun checkPattern(pattern: String, barcode: String): Boolean {
-        val chunks = barcode.chunked(pattern.length)
+        val buckets = barcode.bucketed(pattern.length)
 
-        return pattern.indices.all { pos ->
-            chunks.mapNotNull {
-                it.getOrNull(pos)
-            }.filter { it != '?' }.distinct().size <=1
+        return buckets.all {
+            it.filter { it != '?' }.distinct().size <= 1
         }
     }
 }
