@@ -2,6 +2,7 @@ product: jvm/app
 
 dependencies:
   - $kotlin.reflect
+  - tools.aqua:z3-turnkey:5.3.3
 
 settings: 
   kotlin: 
