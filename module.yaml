@@ -2,7 +2,8 @@ product: jvm/app
 
 dependencies:
   - $kotlin.reflect
-  - tools.aqua:z3-turnkey:5.3.3
+  - io.ksmt:ksmt-core:0.6.7
+  - io.ksmt:ksmt-z3:0.6.7
 
 settings: 
   kotlin: 

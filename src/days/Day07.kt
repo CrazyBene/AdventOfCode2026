@@ -1,9 +1,14 @@
 package days
 
 import adventofcode.AdventDay
-import com.microsoft.z3.Context
-import com.microsoft.z3.RealExpr
-import com.microsoft.z3.Status
+import io.ksmt.KContext
+import io.ksmt.expr.KExpr
+import io.ksmt.expr.KRealNumExpr
+import io.ksmt.solver.KSolverStatus
+import io.ksmt.solver.z3.KZ3Solver
+import io.ksmt.sort.KRealSort
+import io.ksmt.utils.ArithUtils.bigIntegerValue
+import java.math.BigInteger
 
 object Day07 : AdventDay() {
     override val expectedTestSolutionPart1 = Position(10185, 13797)
@@ -22,7 +27,7 @@ object Day07 : AdventDay() {
     override fun solvePart2(input: List<String>, isTestRun: Boolean): Position {
         val instructionsByName = input.toInstructions()
 
-        return findPositionZ3(instructionsByName, "X")
+        return findPositionKSMTZ3(instructionsByName, "X")
     }
 
     private fun List<String>.toInstructions() =
@@ -70,75 +75,66 @@ object Day07 : AdventDay() {
         return findRecursive(target) ?: error("Position of $target can not be found by DFS.")
     }
 
-    private fun findPositionZ3(
+    private fun findPositionKSMTZ3(
         instructionsByName: Map<String, List<Instruction>>,
         target: String,
     ): Position {
-        Context().use { ctx ->
-            val solver = ctx.mkSolver()
-
-            val xVariables = mutableMapOf<String, RealExpr>()
-            val yVariables = mutableMapOf<String, RealExpr>()
-            fun x(name: String) = xVariables.getOrPut(name) { ctx.mkRealConst("${name}_X") }
-            fun y(name: String) = yVariables.getOrPut(name) { ctx.mkRealConst("${name}_Y") }
-
-            instructionsByName.forEach { [name, instructions] ->
-                instructions.forEach { instruction ->
-                    when (instruction) {
-                        is AtInstruction -> {
-                            solver.add(ctx.mkEq(x(name), ctx.mkReal(instruction.position.x)))
-                            solver.add(ctx.mkEq(y(name), ctx.mkReal(instruction.position.y)))
-                        }
-                        is FromInstruction -> {
-                            solver.add(
-                                ctx.mkEq(
-                                    x(name),
-                                    ctx.mkAdd(
-                                        x(instruction.from),
-                                        ctx.mkReal(instruction.offset.x),
-                                    ),
-                                ),
-                            )
-                            solver.add(
-                                ctx.mkEq(
-                                    y(name),
-                                    ctx.mkAdd(
-                                        y(instruction.from),
-                                        ctx.mkReal(instruction.offset.y),
-                                    ),
-                                ),
+        KContext().use { ctx ->
+            with(ctx) {
+                KZ3Solver(this).use { solver ->
+                    val positions = mutableMapOf<String, KPositionSort>()
+                    fun position(name: String) =
+                        positions.getOrPut(name) {
+                            KPositionSort(
+                                mkConst("${name}_X", realSort),
+                                mkConst("${name}_Y", realSort),
                             )
                         }
-                        is BetweenInstruction -> {
-                            solver.add(
-                                ctx.mkEq(
-                                    ctx.mkMul(ctx.mkReal(2), x(name)),
-                                    ctx.mkAdd(x(instruction.from), x(instruction.to)),
-                                ),
-                            )
-                            solver.add(
-                                ctx.mkEq(
-                                    ctx.mkMul(ctx.mkReal(2), y(name)),
-                                    ctx.mkAdd(y(instruction.from), y(instruction.to)),
-                                ),
-                            )
+                    fun constant(position: Position) =
+                        KPositionSort(mkRealNum(position.x), mkRealNum(position.y))
+
+                    instructionsByName.forEach { [name, instructions] ->
+                        instructions.forEach { instruction ->
+                            val constraint =
+                                when (instruction) {
+                                    is AtInstruction ->
+                                        position(name) eq constant(instruction.position)
+                                    is FromInstruction ->
+                                        position(name) eq
+                                            position(instruction.from) +
+                                                constant(instruction.offset)
+                                    is BetweenInstruction ->
+                                        position(name) * 2 eq
+                                            position(instruction.from) + position(instruction.to)
+                                }
+
+                            solver.assert(constraint)
                         }
                     }
+
+                    check(solver.check() == KSolverStatus.SAT) { "No solution found" }
+
+                    val model = solver.model()
+                    val found =
+                        KPositionSort(
+                            model.eval(position(target).x, isComplete = true),
+                            model.eval(position(target).y, isComplete = true),
+                        )
+
+                    // Should not be needed, cause there will only be one solution
+                    //                    solver.assert(!(position(target) eq found))
+                    //                    check(solver.check() == KSolverStatus.UNSAT) { "Position
+                    // of $target is not unique" }
+
+                    return found.toPosition()
                 }
             }
-
-            check(solver.check() == Status.SATISFIABLE) { "No solution found" }
-
-            val model = solver.model
-            val foundX = model.evaluate(x(target), true)
-            val foundY = model.evaluate(y(target), true)
-
-            return Position(foundX.toString().toInt(), foundY.toString().toInt())
         }
     }
 
     data class Position(val x: Int, val y: Int) {
         operator fun plus(other: Position) = Position(x + other.x, y + other.y)
+
         operator fun div(int: Int) = Position(x / int, y / int)
 
         override fun toString(): String {
@@ -153,4 +149,31 @@ object Day07 : AdventDay() {
     private data class FromInstruction(val from: String, val offset: Position) : Instruction
 
     private data class BetweenInstruction(val from: String, val to: String) : Instruction
+
+    private fun KExpr<KRealSort>.toInt(): Int {
+        val number = this as KRealNumExpr
+        val numerator = number.numerator.bigIntegerValue
+        val denominator = number.denominator.bigIntegerValue
+
+        check(numerator % denominator == BigInteger.ZERO) { "$this is not a whole number" }
+        return (numerator / denominator).intValueExact()
+    }
+
+    private class KPositionSort(val x: KExpr<KRealSort>, val y: KExpr<KRealSort>) {
+        private val ctx
+            get() = x.ctx
+
+        operator fun plus(other: KPositionSort) =
+            with(ctx) { KPositionSort(x + other.x, y + other.y) }
+
+        operator fun plus(offset: Position) =
+            with(ctx) { KPositionSort(x + mkRealNum(offset.x), y + mkRealNum(offset.y)) }
+
+        operator fun times(factor: Int) =
+            with(ctx) { KPositionSort(x * mkRealNum(factor), y * mkRealNum(factor)) }
+
+        infix fun eq(other: KPositionSort) = with(ctx) { (x eq other.x) and (y eq other.y) }
+
+        fun toPosition() = Position(x.toInt(), y.toInt())
+    }
 }
