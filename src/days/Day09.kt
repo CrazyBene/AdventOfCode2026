@@ -5,12 +5,24 @@ import adventofcode.TestCases
 
 object Day09 : AdventDay() {
     override val expectedTestSolutionPart1 = TestCases(290521L, 50104L, 1853455L)
+    override val expectedTestSolutionPart2 = TestCases(662985L, 50104L, 2663193L)
 
     override fun solvePart1(input: List<String>, isTestRun: Boolean): Long {
         val damagedMainboard = input.toMainboard()
 
         val halfRepairedMainboard = repairUnambiguousTiles(damagedMainboard)
         return halfRepairedMainboard.calculatePrintTime()
+    }
+
+    override fun solvePart2(input: List<String>, isTestRun: Boolean): Long {
+        val damagedMainboard = input.toMainboard()
+
+        val halfRepairedMainboard = repairUnambiguousTiles(damagedMainboard)
+
+        val maxTraces = damagedMainboard.count { it != Tile.OBSTRUCTION }
+        val fullyRepairedMainboard = repairAmbiguousTiles(halfRepairedMainboard, maxTraces)
+
+        return fullyRepairedMainboard?.calculatePrintTime() ?: error("Could not repair mainboard.")
     }
 
     private fun List<String>.toMainboard() =
@@ -28,6 +40,75 @@ object Day09 : AdventDay() {
 
         return if (repaired.damagedCount == mainboard.damagedCount) mainboard
         else repairUnambiguousTiles(repaired)
+    }
+
+    private fun repairAmbiguousTiles(mainboard: Mainboard, maxTraces: Int): Mainboard? {
+        fun inner(mainboard: Mainboard): Mainboard? {
+            if (mainboard.damagedCount == 0) return mainboard
+
+            val [x, y] =
+                mainboard.positionOfFirst { tile ->
+                    tile == Tile.DAMAGED_TRACE
+                }
+
+            return possibleTiles(mainboard, x, y).firstNotNullOfOrNull { possibility ->
+                val repaired = mainboard.copy()
+                repaired[x, y] = possibility
+
+                val placed = mutableListOf(x to y)
+                if (!repairForcedTiles(repaired, placed)) return@firstNotNullOfOrNull null
+                val closesTooSmallLoop = placed.any { [placedX, placedY] ->
+                    val loop = checkLoop(repaired, placedX, placedY)
+                    loop != null && loop != maxTraces
+                }
+                if (closesTooSmallLoop) null else inner(repaired)
+            }
+        }
+
+        return inner(mainboard)
+    }
+
+    private fun repairForcedTiles(
+        mainboard: Mainboard,
+        placed: MutableList<Pair<Int, Int>>,
+    ): Boolean {
+        do {
+            var changed = false
+            (0..<mainboard.height).forEach { y ->
+                (0..<mainboard.width).forEach { x ->
+                    if (mainboard[x, y] != Tile.DAMAGED_TRACE) return@forEach
+
+                    val options = possibleTiles(mainboard, x, y)
+                    when (options.size) {
+                        0 -> return false
+                        1 -> {
+                            mainboard[x, y] = options.single()
+                            placed += x to y
+                            changed = true
+                        }
+                    }
+                }
+            }
+        } while (changed)
+        return true
+    }
+
+    private fun checkLoop(mainboard: Mainboard, x: Int, y: Int): Int? {
+        val seen = mutableSetOf<Pair<Int, Int>>()
+
+        tailrec fun inner(x: Int, y: Int, direction: Direction?): Int? {
+            if (x to y in seen) return seen.size
+            seen += x to y
+
+            val tile = mainboard[x, y]
+            if (tile == Tile.DAMAGED_TRACE) return null
+
+            val nextDir = tile.dir(direction)
+
+            return inner(x + nextDir.dx, y + nextDir.dy, nextDir)
+        }
+
+        return inner(x, y, null)
     }
 
     private val traceTiles =
@@ -84,6 +165,22 @@ object Day09 : AdventDay() {
                 Direction.LEFT -> openLeft
             }
 
+        fun dir(direction: Direction?): Direction {
+            return when (this) {
+                OBSTRUCTION -> error("Should not happen")
+                DAMAGED_TRACE -> error("Should not happen")
+                VERTICAL_TRACE -> if (direction == Direction.DOWN) Direction.DOWN else Direction.UP
+                HORIZONTAL_TRACE ->
+                    if (direction == Direction.RIGHT) Direction.RIGHT else Direction.LEFT
+                TOP_LEFT_TRACE -> if (direction == Direction.UP) Direction.RIGHT else Direction.DOWN
+                TOP_RIGHT_TRACE -> if (direction == Direction.UP) Direction.LEFT else Direction.DOWN
+                BOTTOM_LEFT_TRACE ->
+                    if (direction == Direction.DOWN) Direction.RIGHT else Direction.UP
+                BOTTOM_RIGHT_TRACE ->
+                    if (direction == Direction.DOWN) Direction.LEFT else Direction.UP
+            }
+        }
+
         override fun toString() = char.toString()
 
         companion object {
@@ -93,10 +190,16 @@ object Day09 : AdventDay() {
 
     private class Mainboard(val width: Int, val height: Int, private val grid: Array<Tile>) {
         val damagedCount
-            get() = grid.count { it == Tile.DAMAGED_TRACE }
+            get() = count { it == Tile.DAMAGED_TRACE }
 
         operator fun get(x: Int, y: Int) =
             if (x in 0..<width && y in 0..<height) grid[y * width + x] else Tile.OBSTRUCTION
+
+        operator fun set(x: Int, y: Int, tile: Tile) {
+            grid[y * width + x] = tile
+        }
+
+        inline fun count(predicate: (Tile) -> Boolean) = grid.count(predicate)
 
         inline fun mapIndexed(transform: (x: Int, y: Int, tile: Tile) -> Tile) =
             Mainboard(
@@ -107,12 +210,17 @@ object Day09 : AdventDay() {
                 },
             )
 
+        inline fun positionOfFirst(predicate: (Tile) -> Boolean) =
+            grid.indexOfFirst(predicate).let { it % width to it / width }
+
         fun calculatePrintTime() =
             grid.indices.sumOf { index ->
                 val x = index % width
                 val y = index / width
-                (1 + y + x * 1000L) * this[x, y].printTime
+                (1 + y + x * 1000L) * grid[index].printTime
             }
+
+        fun copy() = Mainboard(width, height, grid.copyOf())
 
         override fun toString() = grid.joinToString("").chunked(width).joinToString("\n")
     }
