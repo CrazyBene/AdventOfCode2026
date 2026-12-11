@@ -4,7 +4,3 @@ dependencies:
   - $kotlin.reflect
   - io.ksmt:ksmt-core:0.6.7
   - io.ksmt:ksmt-z3:0.6.7
-
-settings: 
-  kotlin: 
-    version: 2.5.0
