@@ -2,8 +2,8 @@
 
 ![Kotlin](https://img.shields.io/badge/Kotlin-grey?logo=Kotlin)
 ![Kotlin Toolchain](https://img.shields.io/badge/Kotlin%20Toolchain-grey?logo=data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIiBmaWxsPSJub25lIj4KICA8cGF0aCBkPSJNMzYgMzZINEwyNi4yMTE3IDRIMzUuOTc3OEwzNiAzNlpNMjYuMDY2NiAxOS42MDgzTDIxLjQ0MzkgMjYuMjY4MUgyNi4wNjY2VjE5LjYwODNaIiBmaWxsPSJ1cmwoI3BhaW50MF9saW5lYXJfMzc3Ml8xNTQpIj48L3BhdGg+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMzc3Ml8xNTQiIHgxPSIxMS44NzAzIiB5MT0iMTEuODc3OCIgeDI9IjM2LjI5MDMiIHkyPSIzNi4yODcxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMC4yMTIxNyIgc3RvcC1jb2xvcj0iIzNCRUE2MiI+PC9zdG9wPgogICAgICA8c3RvcCBvZmZzZXQ9IjAuNzUyNTQiIHN0b3AtY29sb3I9IiMwODdDRkEiPjwvc3RvcD4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgo8L3N2Zz4K)
-![Days completed](https://img.shields.io/badge/Days%20Completed-11-green)
-![Stars obtained](https://img.shields.io/badge/Stars%20Obtained-22-yellow)
+![Days completed](https://img.shields.io/badge/Days%20Completed-12-green)
+![Stars obtained](https://img.shields.io/badge/Stars%20Obtained-24-yellow)
 
 These are my solutions to the [Advent of Code][aoc] puzzles of 2026.
 
@@ -12,19 +12,20 @@ configuration tool, **[Kotlin Toolchain][kotlin-toolchain]**.
 
 ## Daily Solution Index
 
-| Day |             Title             | Part 1 | Part 2 |                                                 Code                                                 |
-|:---:|:-----------------------------:|:------:|:------:|:----------------------------------------------------------------------------------------------------:|
-| 01  |      [Dusty Shed][day01]      |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day01.kt) |
-| 02  | [Fulminating Farmland][day02] |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day02.kt) |
-| 03  |     [Foggy Forest][day03]     |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day03.kt) |
-| 04  |    [Perilous Pier][day04]     |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day04.kt) |
-| 05  |   [Rhythmic Factory][day05]   |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day05.kt) |
-| 06  |  [Obscured Airfield][day06]   |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day06.kt) |
-| 07  |      [Lava Flows][day07]      |   ⭐   |   ⭐(z3)   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day07.kt) |
-| 08  |      [Word Pass][day08]      |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day08.kt) |
-| 09  |      [Peaceful Parlor][day09]      |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day09.kt) |
+| Day |             Title              | Part 1 | Part 2 |                                                 Code                                                 |
+|:---:|:------------------------------:|:------:|:------:|:----------------------------------------------------------------------------------------------------:|
+| 01  |      [Dusty Shed][day01]       |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day01.kt) |
+| 02  | [Fulminating Farmland][day02]  |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day02.kt) |
+| 03  |     [Foggy Forest][day03]      |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day03.kt) |
+| 04  |     [Perilous Pier][day04]     |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day04.kt) |
+| 05  |   [Rhythmic Factory][day05]    |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day05.kt) |
+| 06  |   [Obscured Airfield][day06]   |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day06.kt) |
+| 07  |      [Lava Flows][day07]       |   ⭐   | ⭐(z3) | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day07.kt) |
+| 08  |       [Word Pass][day08]       |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day08.kt) |
+| 09  |    [Peaceful Parlor][day09]    |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day09.kt) |
 | 10  |      [Icy Expanse][day10]      |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day10.kt) |
-| 11  |      [Sprawling Warehouse][day11]      |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day11.kt) |
+| 11  |  [Sprawling Warehouse][day11]  |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day11.kt) |
+| 12  | [Unfathomable Workshop][day12] |   ⭐   |   ⭐   | [![Code](https://img.shields.io/badge/Code-grey?style=for-the-badge&logo=Kotlin)](src/days/Day12.kt) |
 
 ## Running Solutions
 
@@ -118,4 +119,6 @@ are written by me.
 
 [day10]: https://adventofcode.com/2026/day/10
 
-[day11]: https://adventofcode.com/2026/day/10
+[day11]: https://adventofcode.com/2026/day/11
+
+[day12]: https://adventofcode.com/2026/day/12
